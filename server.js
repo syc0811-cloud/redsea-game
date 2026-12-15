@@ -1,6 +1,6 @@
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
 const KEY=process.env.ADMIN_KEY||crypto.randomBytes(12).toString('hex');
-const players=new Map();let round=1,phase='lobby',start=0;const LIMIT=25000,TARGET=100;
+const players=new Map();let round=1,phase='lobby',start=0;const LIMIT=10000,TARGET=100;
 const clean=s=>String(s||'').trim().slice(0,16);const send=(r,x,status=200)=>{r.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});r.end(JSON.stringify(x));};
 function update(){if(phase==='running'&&Date.now()>=start+LIMIT){phase='ended';for(const p of players.values())if(p.status==='playing')p.status='failed';}}
 function state(){update();return {round,phase,start,now:Date.now(),limit:LIMIT,target:TARGET,count:players.size,top:[...players.values()].filter(p=>p.status==='success').sort((a,b)=>a.finish-b.finish).slice(0,5).map(p=>({name:p.name,ms:p.finish-start})),failed:[...players.values()].filter(p=>p.status==='failed').map(p=>({name:p.name,taps:p.taps})),done:[...players.values()].filter(p=>p.status==='success').length};}
