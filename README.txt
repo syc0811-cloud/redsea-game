@@ -10,3 +10,5 @@
 9. public/index.html 직접 열면 개인 체험판(공유 순위 없음).
 
 V3: 10초 / 100회, 작은 점과 닉네임, 물벽 지속 수축. 기존 ADMIN_KEY 유지.
+
+V4: other racers visible as blue dots; nearby nicknames prioritized. 10 seconds / 100 taps retained. Public racer slots are not login IDs.
